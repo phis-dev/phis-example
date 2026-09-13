@@ -1,26 +1,24 @@
 # @phis/example
 
-The example Site package: the Public pages a phis installation starts with, and one Theme.
+The example Site package: the front door a phis installation starts with, and one Theme.
 
-It is an ordinary Module. Nothing in `@phis/ui` names it, nothing gives its routes precedence, and a
-vendor package declaring the same addresses is treated exactly the same way. What it ships:
+It is an ordinary Module. Nothing in `@phis/ui` names it, nothing gives its route precedence, and a
+vendor package declaring a landing is treated exactly the same way. What it ships:
 
 - `/` -- a landing, offered for the Public root slot (`landingPage: true`). It stands at the front door
-  when it is the only applicant or the one the Site picked in the Builder's Shells workspace.
-- `/contact` -- a description beside the Core `contact` Preset Form. The Form and its handler stay with
-  the Public base Module; this page only places the generic Form Widget.
-- `/terms-and-conditions` -- placeholder terms, inline Markdown.
-- navigation entries for the three pages in the Public header, sidebar, footer and quick links.
+  when it is the only applicant or the one the Site picked in the Builder's Shells workspace. Its Home
+  entry is placed in the Public header before the terms, the anchor Core exports there.
 - the "Example" Theme: a palette (`themes`), a ground with a picture per mode and a Set (`themeBlocks`).
 
-The Markdown is inline rather than fetched from the Site's `public/` directory: a Module cannot place a
-file there, and the Markdown Widget persists inline copy through its content binding the moment a Site
-takes a page over.
+The contact page and the terms are Core's and need no package. The landing copy is inline Markdown: a
+Module cannot place files into the Site's `public/` directory, and the Markdown Widget persists inline
+copy through its content binding the moment a Site takes the page over.
 
 ## Verifying
 
 ```sh
 pnpm typecheck
+pnpm verify
 pnpm build
 ```
 

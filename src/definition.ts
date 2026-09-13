@@ -15,7 +15,7 @@ export const PHI_EXAMPLE_RUNTIME_MODULE_DEFINITION = {
   eligibleAreas: ["public"],
   serverBinding: PHI_CORE_SERVER_BINDING,
   title: "Example Site",
-  description: "The Public landing, contact and terms pages a phis installation starts with, plus one Theme.",
+  description: "The Public landing a phis installation starts with, plus one Theme.",
   category: "content",
   iconFamily: "dashboard",
 } satisfies PhiRuntimeModuleDefinition;

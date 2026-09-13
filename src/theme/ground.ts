@@ -6,9 +6,9 @@ import { PHI_EXAMPLE_GROUND_IMAGE_DARK, PHI_EXAMPLE_GROUND_IMAGE_LIGHT } from ".
 /**
  * The ground: a picture behind the Page, with a frosted frame over it.
  *
- * The core grounds paint gradients so that the floor every Site falls back to depends on no file. This
- * is the other case: a Module that brings its own picture, one per mode, so that neither half of the
- * look is left for the author to invent.
+ * Like the core ground, this one carries its pictures inline, one per mode, so that neither half of
+ * the look is left for the author to invent; unlike the core ground it is taken over into the Site's
+ * record the moment a Theme that resolves to it is saved.
  *
  * The Chrome is frosted and tinted rather than clear: over a picture, plain glass leaves the Header
  * legible only where the picture happens to be quiet.

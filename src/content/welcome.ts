@@ -13,14 +13,13 @@ Site authors a landing of its own or chooses another applicant in the Builder.
 
 ## What this package brings
 
-- a landing page, offered for the Public root slot;
-- a contact page with the shared contact form;
-- the terms and conditions;
+- this landing page, offered for the Public root slot, with its Home entry in the header;
 - one Theme -- palette, ground and set -- selectable in the Builder Theme workspace.
+
+The contact page and the terms are part of every phis Site and need no package.
 
 ## Next steps
 
 - Open the Builder and take this page over to make it yours.
-- Replace the terms with the ones that apply to your Site.
-- Switch the Module off once your own Site package is in place; every route it holds goes with it.
+- Switch the Module off once your own Site package is in place; the landing goes with it.
 `;

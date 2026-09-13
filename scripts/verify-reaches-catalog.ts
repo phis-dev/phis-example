@@ -15,10 +15,8 @@ import type { PhiBlockRuntime } from "../../phis-ui/types/widget-runtime";
 import type { PhiRuntimeModuleId } from "../../phis-ui/types/cms-module-descriptors";
 import { phiModuleServerContributions } from "../src/server";
 import {
-  PHI_EXAMPLE_CONTACT_ROUTE_PRESET_KEY,
   PHI_EXAMPLE_HOME_ROUTE_PRESET_KEY,
   PHI_EXAMPLE_RUNTIME_MODULE_ID,
-  PHI_EXAMPLE_TERMS_ROUTE_PRESET_KEY,
   PHI_EXAMPLE_THEME_KEY,
 } from "../src/ids";
 
@@ -43,27 +41,24 @@ const catalog = resolvePhiCmsDescriptorCatalog(entries);
 const activeModuleIds = new Set<PhiRuntimeModuleId>([...entries.keys()]);
 const table = compilePhiCmsActiveRouteTable({ catalog, area: "public", activeModuleIds });
 
-// The landing is the single applicant and is adopted unasked; the other two answer under their names.
+// The landing is the single applicant and is adopted unasked; terms and contact stay Core's.
 assert.equal(resolvePhiCmsRoutePreset(table, "/")?.descriptor.presetKey, PHI_EXAMPLE_HOME_ROUTE_PRESET_KEY);
 assert.equal(resolvePhiCmsRoutePreset(table, "/")?.descriptor.landingPage, true);
-assert.equal(
-  resolvePhiCmsRoutePreset(table, "/terms-and-conditions")?.descriptor.presetKey,
-  PHI_EXAMPLE_TERMS_ROUTE_PRESET_KEY,
-);
-assert.equal(resolvePhiCmsRoutePreset(table, "/contact")?.descriptor.presetKey, PHI_EXAMPLE_CONTACT_ROUTE_PRESET_KEY);
+assert.notEqual(resolvePhiCmsRoutePreset(table, "/terms-and-conditions")?.descriptor.ownerModuleId, PHI_EXAMPLE_RUNTIME_MODULE_ID);
+assert.notEqual(resolvePhiCmsRoutePreset(table, "/contact")?.descriptor.ownerModuleId, PHI_EXAMPLE_RUNTIME_MODULE_ID);
 
-// Navigation: Home, Terms, Contact lead the header in that order; every other surface lists what it should.
+// Navigation: Home leads the header, before the terms Core exports; the other surfaces are untouched.
 const surfaces = resolvePhiCmsActiveNavigationSurfaces({ catalog, area: "public", activeModuleIds });
 const labelsOf = (navKey: string) =>
   surfaces.find((surface) => surface.navKey === navKey)?.items.map((item) => item.label.defaultMessage) ?? [];
 assert.deepEqual(labelsOf("public:header").slice(0, 3), ["Home", "Terms and Conditions", "Contact"]);
-assert.deepEqual(labelsOf("public:sidebar"), ["Home", "Terms and Conditions"]);
+assert.equal(surfaces.some((surface) => surface.navKey === "public:sidebar"), false, "Public has no sidebar surface");
 assert.deepEqual(labelsOf("public:footer"), ["Terms and Conditions", "Contact"]);
-assert.deepEqual(labelsOf("public:quicklinks"), ["Home", "Terms and Conditions"]);
+assert.deepEqual(labelsOf("public:quicklinks"), ["Terms and Conditions"]);
 
-// The three trees build from a synthetic Page the way the server instantiates them.
+// The landing tree builds from a synthetic Page the way the server instantiates it.
 const runtime = { area: "public" } as unknown as PhiBlockRuntime;
-for (const path of ["/", "/terms-and-conditions", "/contact"]) {
+for (const path of ["/"]) {
   const binding = resolvePhiCmsRoutePreset(table, path);
   assert.ok(binding, `${path} must resolve`);
   const result = await instantiatePhiCmsRoutePreset({ binding, catalog, activeModuleIds, siteId: 1, path, runtime });
@@ -85,7 +80,7 @@ assert.equal(set.palette, PHI_EXAMPLE_THEME_KEY);
 assert.equal(set.ground, PHI_EXAMPLE_THEME_KEY);
 
 console.log(
-  `Example reaches the Public catalog: ${entries.size - 1} first-party Modules + 1, pages / (landing), `
-  + `/terms-and-conditions, /contact; header ${labelsOf("public:header").join(" | ")}; `
+  `Example reaches the Public catalog: ${entries.size - 1} first-party Modules + 1, page / (landing); `
+  + `header ${labelsOf("public:header").join(" | ")}; `
   + `theme palette/ground/set "${PHI_EXAMPLE_THEME_KEY}" in the site-wide catalog.`,
 );

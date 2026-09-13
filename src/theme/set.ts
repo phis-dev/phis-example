@@ -12,6 +12,6 @@ export const PHI_EXAMPLE_THEME_SET: PhiThemeSetBlock = {
   title: "Example",
   description: "Indigo colour over soft colour fields, in the house proportions.",
   palette: PHI_EXAMPLE_THEME_KEY,
-  style: "phi",
+  style: "phis",
   ground: PHI_EXAMPLE_THEME_KEY,
 };
