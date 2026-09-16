@@ -16,7 +16,7 @@
   "description": "The example Site package: the Public landing plus a collection of Themes, replaceable like any other Module.",
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "build": "tsc -p tsconfig.build.json && mkdir -p dist/fonts && cp src/fonts/*.woff2 dist/fonts/",
+    "build": "tsc -p tsconfig.build.json && mkdir -p dist/fonts dist/theme/images && cp src/fonts/*.woff2 dist/fonts/ && cp src/theme/images/*.jpg dist/theme/images/",
     "verify": "NODE_OPTIONS=--conditions=react-server tsx scripts/verify-reaches-catalog.ts"
   },
   "exports": {

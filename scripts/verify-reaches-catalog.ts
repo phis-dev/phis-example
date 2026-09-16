@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 
 import { createPhiPublicRuntimeModuleCatalog } from "../../phis-ui/plugins/runtime-modules/area-catalogs/public";
 import { createPhiBuilderRuntimeModuleCatalog } from "../../phis-ui/plugins/runtime-modules/catalog";
@@ -18,6 +20,17 @@ import { PHI_EXAMPLE_HOME_ROUTE_PRESET_KEY, PHI_EXAMPLE_RUNTIME_MODULE_ID } from
 import { PHI_EXAMPLE_THEME_CATALOG } from "../src/theme/catalog";
 import { PHI_EXAMPLE_FONT_FAMILIES } from "../src/fonts/families";
 import { PHI_CORE_THEME_BLOCK_CATALOG } from "../../phis-ui/theme/phi-theme-composition";
+
+/*
+ * A ground's picture is the Module's own: drawn inline as a data URL, or a file beside the module that
+ * names it through `new URL(..., import.meta.url)`. Outside a Next build that expression is a `file:`
+ * URL, and the file has to be there -- a Site build would fail on the same missing file.
+ */
+function isShippedPicture(sourceUrl: string | undefined) {
+  if (!sourceUrl) return false;
+  if (sourceUrl.startsWith("data:image/")) return true;
+  return sourceUrl.startsWith("file:") && existsSync(fileURLToPath(sourceUrl));
+}
 
 /**
  * The whole chain, from this package to a validated Public catalog, a compiled route table, three
@@ -78,7 +91,7 @@ for (const { key, title } of PHI_EXAMPLE_THEME_CATALOG) {
   for (const mode of ["light", "dark"] as const) {
     const layer = ground.root.background?.[mode];
     assert.equal(layer?.base.kind, "image", `${key}: ${mode} ground is a picture`);
-    assert.ok(layer.base.kind === "image" && layer.base.sourceUrl?.startsWith("data:image/"), `${key}: ${mode} picture is inline`);
+    assert.ok(layer.base.kind === "image" && isShippedPicture(layer.base.sourceUrl), `${key}: ${mode} picture ships with the package`);
   }
   const fonts = blocks.fonts.find((block) => block.key === key);
   assert.ok(fonts, `${key}: fonts block is offered`);
