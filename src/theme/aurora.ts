@@ -54,4 +54,5 @@ export const PHI_EXAMPLE_AURORA_THEME = definePhiExampleTheme("aurora", {
     },
     frame: { effect: "glass", opacity: 0.66 },
   },
+  fonts: { body: "Manrope", display: "Space Grotesk", mono: "Space Mono" },
 });

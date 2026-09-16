@@ -39,4 +39,5 @@ export const PHI_EXAMPLE_GRAPHITE_THEME = definePhiExampleTheme("graphite", {
     },
     frame: { effect: "haze", opacity: 0.9 },
   },
+  fonts: { body: "Public Sans", display: "Public Sans", mono: "IBM Plex Mono", accent: "IBM Plex Mono" },
 });

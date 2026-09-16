@@ -26,4 +26,5 @@ export const PHI_EXAMPLE_POWDER_THEME = definePhiExampleTheme("powder", {
     },
     frame: { effect: "haze", opacity: 0.9 },
   },
+  fonts: { body: "Work Sans", display: "Josefin Sans" },
 });

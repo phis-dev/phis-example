@@ -36,4 +36,5 @@ export const PHI_EXAMPLE_DUNE_THEME = definePhiExampleTheme("dune", {
     },
     frame: { effect: "glass", opacity: 0.66 },
   },
+  fonts: { body: "Mulish", display: "Marcellus", serif: "Marcellus" },
 });

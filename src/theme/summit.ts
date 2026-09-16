@@ -33,4 +33,5 @@ export const PHI_EXAMPLE_SUMMIT_THEME = definePhiExampleTheme("summit", {
     },
     frame: { effect: "glass", opacity: 0.7 },
   },
+  fonts: { body: "Inter", display: "Montserrat" },
 });

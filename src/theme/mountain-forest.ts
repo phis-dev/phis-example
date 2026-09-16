@@ -20,4 +20,5 @@ export const PHI_EXAMPLE_MOUNTAIN_FOREST_THEME = definePhiExampleTheme("mountain
     wash: { dark: { color: "#071009", opacity: 0.55 } },
     frame: { effect: "glass", opacity: 0.66 },
   },
+  fonts: { body: "Nunito Sans", display: "Fraunces", serif: "Fraunces" },
 });

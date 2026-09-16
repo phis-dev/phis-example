@@ -16,6 +16,8 @@ import type { PhiRuntimeModuleId } from "../../phis-ui/types/cms-module-descript
 import { phiModuleServerContributions } from "../src/server";
 import { PHI_EXAMPLE_HOME_ROUTE_PRESET_KEY, PHI_EXAMPLE_RUNTIME_MODULE_ID } from "../src/ids";
 import { PHI_EXAMPLE_THEME_CATALOG } from "../src/theme/catalog";
+import { PHI_EXAMPLE_FONT_FAMILIES } from "../src/fonts/families";
+import { PHI_CORE_THEME_BLOCK_CATALOG } from "../../phis-ui/theme/phi-theme-composition";
 
 /**
  * The whole chain, from this package to a validated Public catalog, a compiled route table, three
@@ -78,14 +80,24 @@ for (const { key, title } of PHI_EXAMPLE_THEME_CATALOG) {
     assert.equal(layer?.base.kind, "image", `${key}: ${mode} ground is a picture`);
     assert.ok(layer.base.kind === "image" && layer.base.sourceUrl?.startsWith("data:image/"), `${key}: ${mode} picture is inline`);
   }
+  const fonts = blocks.fonts.find((block) => block.key === key);
+  assert.ok(fonts, `${key}: fonts block is offered`);
+  for (const family of Object.values(fonts.fonts)) {
+    assert.ok(
+      PHI_EXAMPLE_FONT_FAMILIES.has(family) || PHI_CORE_THEME_BLOCK_CATALOG.fonts.some((block) => Object.values(block.fonts).includes(family)),
+      `${key}: names "${family}", which neither this package nor the core declares`,
+    );
+  }
   const set = blocks.sets.find((block) => block.key === key);
   assert.ok(set, `${key}: set is offered`);
   assert.equal(set.palette, key);
   assert.equal(set.ground, key);
+  assert.equal(set.fonts, key);
 }
 
 console.log(
   `Example reaches the Public catalog: ${entries.size - 1} first-party Modules + 1, page / (landing); `
   + `header ${labelsOf("public:header").join(" | ")}; `
-  + `${PHI_EXAMPLE_THEME_CATALOG.length} Themes (palette/ground/set) in the site-wide catalog.`,
+  + `${PHI_EXAMPLE_THEME_CATALOG.length} Themes (palette/ground/fonts/set) in the site-wide catalog, `
+  + `${PHI_EXAMPLE_FONT_FAMILIES.size} typefaces declared.`,
 );

@@ -7,9 +7,9 @@ import type { PhiExampleTheme } from "./theme/define";
 /**
  * The Themes this package ships, announced as descriptors and loaded on demand.
  *
- * Each Theme is a palette, a ground and a Set under one key, so a Site can take the look whole or
- * follow one part of it. The palette travels through a Theme preset descriptor, the other two through
- * Theme block descriptors; all three read their words from the catalog entry, which is what the check
+ * Each Theme is a palette, a ground, a fonts block and a Set under one key, so a Site can take the look
+ * whole or follow one part of it. The palette travels through a Theme preset descriptor, the other
+ * three through Theme block descriptors; all three read their words from the catalog entry, which is what the check
  * on instantiation then finds agreeing with the block behind the loader. Loading on demand is what
  * keeps eight photographs out of every bundle that merely knows the Module exists.
  */
@@ -51,6 +51,16 @@ export const PHI_EXAMPLE_RUNTIME_MODULE_THEME_BLOCKS: readonly PhiCmsThemeBlockD
       title: meta.title,
       description: meta.ground,
       loadBlock: () => loaders[meta.key]().then((theme) => theme.ground),
+    },
+    {
+      ownerModuleId: PHI_EXAMPLE_RUNTIME_MODULE_ID,
+      presetKey: `example-theme-${meta.key}-fonts`,
+      presetVersion: 1,
+      blockKind: "fonts" as const,
+      blockKey: meta.key,
+      title: meta.title,
+      description: meta.fonts,
+      loadBlock: () => loaders[meta.key]().then((theme) => theme.fonts),
     },
     {
       ownerModuleId: PHI_EXAMPLE_RUNTIME_MODULE_ID,

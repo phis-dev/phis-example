@@ -20,4 +20,5 @@ export const PHI_EXAMPLE_CLOUD_SEA_THEME = definePhiExampleTheme("cloud-sea", {
     wash: { dark: { color: "#0B1120", opacity: 0.6 } },
     frame: { effect: "haze", opacity: 0.9 },
   },
+  fonts: { body: "IBM Plex Sans", display: "Cormorant Garamond", serif: "Cormorant Garamond" },
 });

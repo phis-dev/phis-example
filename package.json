@@ -16,7 +16,7 @@
   "description": "The example Site package: the Public landing plus a collection of Themes, replaceable like any other Module.",
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "build": "tsc -p tsconfig.build.json",
+    "build": "tsc -p tsconfig.build.json && mkdir -p dist/fonts && cp src/fonts/*.woff2 dist/fonts/",
     "verify": "NODE_OPTIONS=--conditions=react-server tsx scripts/verify-reaches-catalog.ts"
   },
   "exports": {
@@ -39,15 +39,22 @@
       "types": "./dist/authoring-client.d.ts",
       "import": "./dist/authoring-client.js",
       "default": "./dist/authoring-client.js"
+    },
+    "./fonts": {
+      "types": "./dist/fonts.d.ts",
+      "import": "./dist/fonts.js",
+      "default": "./dist/fonts.js"
     }
   },
   "peerDependencies": {
     "@phis/ui": "workspace:*",
+    "next": "^16.2.11",
     "react": "^19.2.8"
   },
   "devDependencies": {
     "@phis/ui": "workspace:*",
     "@types/react": "^19.2.17",
+    "next": "^16.2.11",
     "react": "^19.2.8",
     "tsx": "^4.22.4",
     "typescript": "^6.0.3"

@@ -1,4 +1,4 @@
-import type { PhiThemeGroundBlock, PhiThemePresetPlugin, PhiThemeSetBlock } from "@phis/ui/theme";
+import type { PhiThemeFontsBlock, PhiThemeGroundBlock, PhiThemePresetPlugin, PhiThemeSetBlock } from "@phis/ui/theme";
 
 import { readPhiExampleThemeMeta, type PhiExampleThemeKey } from "./catalog";
 
@@ -7,10 +7,11 @@ import { readPhiExampleThemeMeta, type PhiExampleThemeKey } from "./catalog";
  *
  * Every Theme here is the same construction: a palette with one brand colour and a text and page base
  * per mode; a picture behind the Page, the same one in both modes, with a wash over it where the
- * picture is too loud or too dark for one of them; and a frosted frame tinted in the page colour of
- * the mode. Writing that out per Theme is a hundred lines of which six are decisions. This states the
- * six and derives the rest, and it is also what keeps the metadata a descriptor announces and the
- * block behind it from drifting apart -- both are read from the one catalog entry.
+ * picture is too loud or too dark for one of them; a frosted frame tinted in the page colour of the
+ * mode; and a pair of typefaces, one for text and one for headings. Writing that out per Theme is a
+ * hundred lines of which seven are decisions. This states the seven and derives the rest, and it is
+ * also what keeps the metadata a descriptor announces and the block behind it from drifting apart --
+ * both are read from the one catalog entry.
  */
 
 /**
@@ -50,11 +51,24 @@ export type PhiExampleThemeSpec = {
      */
     frame: { effect: "glass" | "haze"; opacity: number };
   };
+  /**
+   * Family names, as `fonts.ts` declares them. Body and display are the pair every Theme decides;
+   * the serif is the display face where that is one, the code face is Fira Mono unless said otherwise,
+   * and accent stays open so that it falls back to body.
+   */
+  fonts: {
+    body: string;
+    display: string;
+    serif?: string;
+    mono?: string;
+    accent?: string;
+  };
 };
 
 export type PhiExampleTheme = {
   palette: PhiThemePresetPlugin;
   ground: PhiThemeGroundBlock;
+  fonts: PhiThemeFontsBlock;
   set: PhiThemeSetBlock;
 };
 
@@ -106,7 +120,7 @@ function modeSeed(mode: { text: string; bg: string }) {
 export function definePhiExampleTheme(key: PhiExampleThemeKey, spec: PhiExampleThemeSpec): PhiExampleTheme {
   const meta = readPhiExampleThemeMeta(key);
   const identity = (description: string) => ({ key, version: 1, title: meta.title, description });
-  const { palette, ground } = spec;
+  const { palette, ground, fonts } = spec;
 
   return {
     palette: {
@@ -130,6 +144,16 @@ export function definePhiExampleTheme(key: PhiExampleThemeKey, spec: PhiExampleT
         },
       },
     },
-    set: { ...identity(meta.set), palette: key, style: "phis", ground: key },
+    fonts: {
+      ...identity(meta.fonts),
+      fonts: {
+        body: fonts.body,
+        display: fonts.display,
+        serif: fonts.serif ?? "Lora",
+        mono: fonts.mono ?? "Fira Mono",
+        ...(fonts.accent ? { accent: fonts.accent } : {}),
+      },
+    },
+    set: { ...identity(meta.set), palette: key, style: "phis", ground: key, fonts: key },
   };
 }

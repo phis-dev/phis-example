@@ -46,4 +46,5 @@ export const PHI_EXAMPLE_PRISM_THEME = definePhiExampleTheme("prism", {
     },
     frame: { effect: "glass", opacity: 0.66 },
   },
+  fonts: { body: "DM Sans", display: "DM Serif Display", serif: "DM Serif Text" },
 });

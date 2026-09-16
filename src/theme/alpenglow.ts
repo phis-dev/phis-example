@@ -23,4 +23,5 @@ export const PHI_EXAMPLE_ALPENGLOW_THEME = definePhiExampleTheme("alpenglow", {
     },
     frame: { effect: "glass", opacity: 0.66 },
   },
+  fonts: { body: "Source Sans 3", display: "Playfair Display", serif: "Playfair Display" },
 });

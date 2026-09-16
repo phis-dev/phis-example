@@ -42,4 +42,5 @@ export const PHI_EXAMPLE_SEA_WAVES_THEME = definePhiExampleTheme("sea-waves", {
     },
     frame: { effect: "glass", opacity: 0.66 },
   },
+  fonts: { body: "Karla", display: "Raleway" },
 });

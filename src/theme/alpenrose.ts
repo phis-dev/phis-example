@@ -23,4 +23,5 @@ export const PHI_EXAMPLE_ALPENROSE_THEME = definePhiExampleTheme("alpenrose", {
     },
     frame: { effect: "glass", opacity: 0.8 },
   },
+  fonts: { body: "Lato", display: "Crimson Pro", serif: "Crimson Pro" },
 });
