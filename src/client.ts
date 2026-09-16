@@ -13,6 +13,6 @@ import { PHI_EXAMPLE_RUNTIME_MODULE_ID } from "./ids";
 export const phiModuleClientContributions = definePhiModuleClientContributions({
   modules: [{
     moduleId: PHI_EXAMPLE_RUNTIME_MODULE_ID,
-    renderLoaders: [],
+    renderClients: [],
   }],
 });
