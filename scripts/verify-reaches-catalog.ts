@@ -14,11 +14,8 @@ import { collectPhiSiteModuleServerAreaContributions } from "../../phis-ui/modul
 import type { PhiBlockRuntime } from "../../phis-ui/types/widget-runtime";
 import type { PhiRuntimeModuleId } from "../../phis-ui/types/cms-module-descriptors";
 import { phiModuleServerContributions } from "../src/server";
-import {
-  PHI_EXAMPLE_HOME_ROUTE_PRESET_KEY,
-  PHI_EXAMPLE_RUNTIME_MODULE_ID,
-  PHI_EXAMPLE_THEME_KEY,
-} from "../src/ids";
+import { PHI_EXAMPLE_HOME_ROUTE_PRESET_KEY, PHI_EXAMPLE_RUNTIME_MODULE_ID } from "../src/ids";
+import { PHI_EXAMPLE_THEME_CATALOG } from "../src/theme/catalog";
 
 /**
  * The whole chain, from this package to a validated Public catalog, a compiled route table, three
@@ -67,20 +64,28 @@ for (const path of ["/"]) {
   assert.ok(tree.contentWidgets.length >= 1, `${path} has Widgets`);
 }
 
-// The Theme reaches the site-wide block catalog through the installed union, not through Public alone.
+// Every Theme reaches the site-wide block catalog through the installed union, not through Public alone,
+// as a palette, a ground with a picture in both modes, and a Set pointing at its own two blocks.
 const blocks = await loadPhiThemeBlockCatalog(createPhiBuilderRuntimeModuleCatalog(projection));
-assert.ok(blocks.palettes.some((palette) => palette.key === PHI_EXAMPLE_THEME_KEY), "palette is offered");
-const ground = blocks.grounds.find((block) => block.key === PHI_EXAMPLE_THEME_KEY);
-assert.ok(ground, "ground is offered");
-assert.equal(ground.root.background?.light?.base.kind, "image");
-assert.equal(ground.root.background?.dark?.base.kind, "image");
-const set = blocks.sets.find((block) => block.key === PHI_EXAMPLE_THEME_KEY);
-assert.ok(set, "set is offered");
-assert.equal(set.palette, PHI_EXAMPLE_THEME_KEY);
-assert.equal(set.ground, PHI_EXAMPLE_THEME_KEY);
+for (const { key, title } of PHI_EXAMPLE_THEME_CATALOG) {
+  const palette = blocks.palettes.find((block) => block.key === key);
+  assert.ok(palette, `${key}: palette is offered`);
+  assert.equal(palette.title, title);
+  const ground = blocks.grounds.find((block) => block.key === key);
+  assert.ok(ground, `${key}: ground is offered`);
+  for (const mode of ["light", "dark"] as const) {
+    const layer = ground.root.background?.[mode];
+    assert.equal(layer?.base.kind, "image", `${key}: ${mode} ground is a picture`);
+    assert.ok(layer.base.kind === "image" && layer.base.sourceUrl?.startsWith("data:image/"), `${key}: ${mode} picture is inline`);
+  }
+  const set = blocks.sets.find((block) => block.key === key);
+  assert.ok(set, `${key}: set is offered`);
+  assert.equal(set.palette, key);
+  assert.equal(set.ground, key);
+}
 
 console.log(
   `Example reaches the Public catalog: ${entries.size - 1} first-party Modules + 1, page / (landing); `
   + `header ${labelsOf("public:header").join(" | ")}; `
-  + `theme palette/ground/set "${PHI_EXAMPLE_THEME_KEY}" in the site-wide catalog.`,
+  + `${PHI_EXAMPLE_THEME_CATALOG.length} Themes (palette/ground/set) in the site-wide catalog.`,
 );

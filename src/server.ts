@@ -12,8 +12,8 @@ import {
 /**
  * The Server-safe catalog contribution, at the fixed name the projection reads.
  *
- * No Area is named here. Where this lands follows from the definition's `eligibleAreas`; the Theme
- * is read from the installed union regardless, because a Theme is site-wide.
+ * No Area is named here. Where this lands follows from the definition's `eligibleAreas`; the Themes
+ * are read from the installed union regardless, because a Theme is site-wide.
  */
 export const phiModuleServerContributions = definePhiModuleServerContributions([{
   moduleId: PHI_EXAMPLE_RUNTIME_MODULE_DEFINITION.moduleId,

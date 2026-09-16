@@ -1,50 +1,65 @@
 import type { PhiCmsThemeBlockDescriptor, PhiCmsThemePresetDescriptor } from "@phis/ui/types";
 
-import {
-  PHI_EXAMPLE_RUNTIME_MODULE_ID,
-  PHI_EXAMPLE_THEME_GROUND_PRESET_KEY,
-  PHI_EXAMPLE_THEME_KEY,
-  PHI_EXAMPLE_THEME_PRESET_KEY,
-  PHI_EXAMPLE_THEME_SET_PRESET_KEY,
-} from "./ids";
+import { PHI_EXAMPLE_RUNTIME_MODULE_ID } from "./ids";
+import { PHI_EXAMPLE_THEME_CATALOG, type PhiExampleThemeKey } from "./theme/catalog";
+import type { PhiExampleTheme } from "./theme/define";
 
 /**
- * The Theme this package ships, announced as descriptors and loaded on demand.
+ * The Themes this package ships, announced as descriptors and loaded on demand.
  *
- * The palette travels through the Theme preset descriptor, the ground and the Set through Theme block
- * descriptors; the metadata here and the block behind each loader must agree, and the catalog checks
- * it on instantiation. Loading on demand is what keeps the ground's pictures out of every bundle that
- * merely knows the Module exists.
+ * Each Theme is a palette, a ground and a Set under one key, so a Site can take the look whole or
+ * follow one part of it. The palette travels through a Theme preset descriptor, the other two through
+ * Theme block descriptors; all three read their words from the catalog entry, which is what the check
+ * on instantiation then finds agreeing with the block behind the loader. Loading on demand is what
+ * keeps eight photographs out of every bundle that merely knows the Module exists.
  */
-export const PHI_EXAMPLE_RUNTIME_MODULE_THEMES = [{
-  ownerModuleId: PHI_EXAMPLE_RUNTIME_MODULE_ID,
-  presetKey: PHI_EXAMPLE_THEME_PRESET_KEY,
-  presetVersion: 1,
-  themeKey: PHI_EXAMPLE_THEME_KEY,
-  title: "Example",
-  description: "Indigo brand colour on a violet-tinted base, with coral and mint accents.",
-  loadPreset: () => import("./theme/palette").then((module) => module.PHI_EXAMPLE_THEME_PALETTE),
-}] satisfies readonly PhiCmsThemePresetDescriptor[];
+const loaders: Record<PhiExampleThemeKey, () => Promise<PhiExampleTheme>> = {
+  "mountain-forest": () => import("./theme/mountain-forest").then((module) => module.PHI_EXAMPLE_MOUNTAIN_FOREST_THEME),
+  summit: () => import("./theme/summit").then((module) => module.PHI_EXAMPLE_SUMMIT_THEME),
+  alpenglow: () => import("./theme/alpenglow").then((module) => module.PHI_EXAMPLE_ALPENGLOW_THEME),
+  powder: () => import("./theme/powder").then((module) => module.PHI_EXAMPLE_POWDER_THEME),
+  "cloud-sea": () => import("./theme/cloud-sea").then((module) => module.PHI_EXAMPLE_CLOUD_SEA_THEME),
+  alpenrose: () => import("./theme/alpenrose").then((module) => module.PHI_EXAMPLE_ALPENROSE_THEME),
+  salamander: () => import("./theme/salamander").then((module) => module.PHI_EXAMPLE_SALAMANDER_THEME),
+  ember: () => import("./theme/ember").then((module) => module.PHI_EXAMPLE_EMBER_THEME),
+  "sea-waves": () => import("./theme/sea-waves").then((module) => module.PHI_EXAMPLE_SEA_WAVES_THEME),
+  dune: () => import("./theme/dune").then((module) => module.PHI_EXAMPLE_DUNE_THEME),
+  aurora: () => import("./theme/aurora").then((module) => module.PHI_EXAMPLE_AURORA_THEME),
+  graphite: () => import("./theme/graphite").then((module) => module.PHI_EXAMPLE_GRAPHITE_THEME),
+  prism: () => import("./theme/prism").then((module) => module.PHI_EXAMPLE_PRISM_THEME),
+};
 
-export const PHI_EXAMPLE_RUNTIME_MODULE_THEME_BLOCKS = [
-  {
+export const PHI_EXAMPLE_RUNTIME_MODULE_THEMES: readonly PhiCmsThemePresetDescriptor[] =
+  PHI_EXAMPLE_THEME_CATALOG.map((meta) => ({
     ownerModuleId: PHI_EXAMPLE_RUNTIME_MODULE_ID,
-    presetKey: PHI_EXAMPLE_THEME_GROUND_PRESET_KEY,
+    presetKey: `example-theme-${meta.key}-palette`,
     presetVersion: 1,
-    blockKind: "ground",
-    blockKey: PHI_EXAMPLE_THEME_KEY,
-    title: "Example",
-    description: "Soft colour fields behind the Page, under a frosted frame.",
-    loadBlock: () => import("./theme/ground").then((module) => module.PHI_EXAMPLE_THEME_GROUND),
-  },
-  {
-    ownerModuleId: PHI_EXAMPLE_RUNTIME_MODULE_ID,
-    presetKey: PHI_EXAMPLE_THEME_SET_PRESET_KEY,
-    presetVersion: 1,
-    blockKind: "set",
-    blockKey: PHI_EXAMPLE_THEME_KEY,
-    title: "Example",
-    description: "Indigo colour over soft colour fields, in the house proportions.",
-    loadBlock: () => import("./theme/set").then((module) => module.PHI_EXAMPLE_THEME_SET),
-  },
-] satisfies readonly PhiCmsThemeBlockDescriptor[];
+    themeKey: meta.key,
+    title: meta.title,
+    description: meta.palette,
+    loadPreset: () => loaders[meta.key]().then((theme) => theme.palette),
+  }));
+
+export const PHI_EXAMPLE_RUNTIME_MODULE_THEME_BLOCKS: readonly PhiCmsThemeBlockDescriptor[] =
+  PHI_EXAMPLE_THEME_CATALOG.flatMap((meta) => [
+    {
+      ownerModuleId: PHI_EXAMPLE_RUNTIME_MODULE_ID,
+      presetKey: `example-theme-${meta.key}-ground`,
+      presetVersion: 1,
+      blockKind: "ground" as const,
+      blockKey: meta.key,
+      title: meta.title,
+      description: meta.ground,
+      loadBlock: () => loaders[meta.key]().then((theme) => theme.ground),
+    },
+    {
+      ownerModuleId: PHI_EXAMPLE_RUNTIME_MODULE_ID,
+      presetKey: `example-theme-${meta.key}-set`,
+      presetVersion: 1,
+      blockKind: "set" as const,
+      blockKey: meta.key,
+      title: meta.title,
+      description: meta.set,
+      loadBlock: () => loaders[meta.key]().then((theme) => theme.set),
+    },
+  ]);

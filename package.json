@@ -13,7 +13,7 @@
   "type": "module",
   "private": true,
   "sideEffects": false,
-  "description": "The example Site package: the Public landing, contact and terms pages plus one Theme, replaceable like any other Module.",
+  "description": "The example Site package: the Public landing plus a collection of Themes, replaceable like any other Module.",
   "scripts": {
     "typecheck": "tsc --noEmit",
     "build": "tsc -p tsconfig.build.json",

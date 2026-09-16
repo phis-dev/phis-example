@@ -3,6 +3,7 @@ import { definePhiModuleDefinitions } from "@phis/ui/module";
 import { PHI_EXAMPLE_RUNTIME_MODULE_DEFINITION } from "./definition";
 
 export * from "./ids";
+export { PHI_EXAMPLE_THEME_CATALOG, type PhiExampleThemeKey } from "./theme/catalog";
 export { PHI_EXAMPLE_RUNTIME_MODULE_DEFINITION } from "./definition";
 
 /**

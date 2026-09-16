@@ -14,7 +14,7 @@ Site authors a landing of its own or chooses another applicant in the Builder.
 ## What this package brings
 
 - this landing page, offered for the Public root slot, with its Home entry in the header;
-- one Theme -- palette, ground and set -- selectable in the Builder Theme workspace.
+- a collection of Themes -- each a palette, a ground and a Set -- selectable in the Builder Theme workspace.
 
 The contact page and the terms are part of every phis Site and need no package.
 
