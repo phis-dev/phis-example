@@ -63,10 +63,10 @@ assert.notEqual(resolvePhiCmsRoutePreset(table, "/contact")?.descriptor.ownerMod
 const surfaces = resolvePhiCmsActiveNavigationSurfaces({ catalog, area: "public", activeModuleIds });
 const labelsOf = (navKey: string) =>
   surfaces.find((surface) => surface.navKey === navKey)?.items.map((item) => item.label.defaultMessage) ?? [];
-assert.deepEqual(labelsOf("public:header").slice(0, 3), ["Home", "Terms and Conditions", "Contact"]);
+assert.deepEqual(labelsOf("public:header").slice(0, 3), ["Home", "Terms & Conditions", "Contact"]);
 assert.equal(surfaces.some((surface) => surface.navKey === "public:sidebar"), false, "Public has no sidebar surface");
-assert.deepEqual(labelsOf("public:footer"), ["Terms and Conditions", "Contact"]);
-assert.deepEqual(labelsOf("public:quicklinks"), ["Terms and Conditions"]);
+assert.deepEqual(labelsOf("public:footer"), ["Terms & Conditions", "Contact"]);
+assert.deepEqual(labelsOf("public:quicklinks"), ["Terms & Conditions"]);
 
 // The landing tree builds from a synthetic Page the way the server instantiates it.
 const runtime = { area: "public" } as unknown as PhiBlockRuntime;
