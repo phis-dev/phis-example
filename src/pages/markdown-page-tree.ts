@@ -86,7 +86,7 @@ export function buildPhiExampleMarkdownPageTree({
       flags: 0,
       visibilityMask: page.visibilityMask,
       label: `${label} markdown`,
-      config: { sourceMode: "inline", markdown, translate: true },
+      config: { sourceMode: "inline", markdown },
       contentId: null,
     })],
   };
