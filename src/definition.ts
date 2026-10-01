@@ -1,4 +1,5 @@
-import { PHI_CORE_SERVER_BINDING, type PhiRuntimeModuleDefinition } from "@phis/ui/types";
+import type { PhiModuleDefinition } from "@phis/ui/module";
+import { PHI_CORE_SERVER_BINDING } from "@phis/ui/types";
 
 import { PHI_EXAMPLE_RUNTIME_MODULE_ID } from "./ids";
 
@@ -12,10 +13,9 @@ import { PHI_EXAMPLE_RUNTIME_MODULE_ID } from "./ids";
 export const PHI_EXAMPLE_RUNTIME_MODULE_DEFINITION = {
   moduleId: PHI_EXAMPLE_RUNTIME_MODULE_ID,
   kind: "module",
-  eligibleAreas: ["public"],
   serverBinding: PHI_CORE_SERVER_BINDING,
   title: "Example Site",
   description: "The Public landing a phis installation starts with, plus a collection of Themes.",
   category: "content",
   iconFamily: "dashboard",
-} satisfies PhiRuntimeModuleDefinition;
+} satisfies PhiModuleDefinition;

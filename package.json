@@ -6,7 +6,10 @@
     "modules": [
       {
         "moduleId": "@phis/example/modules/site",
-        "category": "content"
+        "category": "content",
+        "eligibleAreas": [
+          "public"
+        ]
       }
     ]
   },
