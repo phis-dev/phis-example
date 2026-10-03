@@ -24,7 +24,7 @@ export const PHI_EXAMPLE_EMBER_THEME = definePhiExampleTheme("ember", {
       light: { color: "#FCF8F4", opacity: 0.84 },
       dark: { color: "#000000", opacity: 0.35 },
     },
-    frame: { effect: "glass", opacity: 0.66 },
+    frame: { filter: "glass", opacity: 0.66 },
   },
   fonts: { body: "Rubik", display: "Oswald", mono: "JetBrains Mono" },
 });

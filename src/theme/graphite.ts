@@ -37,7 +37,7 @@ export const PHI_EXAMPLE_GRAPHITE_THEME = definePhiExampleTheme("graphite", {
       light: drawGraphite({ base: "#F7F7F8", line: "#1C1F26", lineOpacity: 0.07, glow: "#FFFFFF" }),
       dark: drawGraphite({ base: "#0F1114", line: "#E5E7EB", lineOpacity: 0.06, glow: "#1E2430" }),
     },
-    frame: { effect: "haze", opacity: 0.9 },
+    frame: { filter: "haze", opacity: 0.9 },
   },
   fonts: { body: "Public Sans", display: "Public Sans", mono: "IBM Plex Mono", accent: "IBM Plex Mono" },
 });

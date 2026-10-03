@@ -21,7 +21,7 @@ export const PHI_EXAMPLE_SALAMANDER_THEME = definePhiExampleTheme("salamander", 
       light: { color: "#F5FAF3", opacity: 0.22 },
       dark: { color: "#08120A", opacity: 0.6 },
     },
-    frame: { effect: "glass", opacity: 0.7 },
+    frame: { filter: "glass", opacity: 0.7 },
   },
   fonts: { body: "Nunito", display: "Quicksand" },
 });

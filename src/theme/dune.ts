@@ -34,7 +34,7 @@ export const PHI_EXAMPLE_DUNE_THEME = definePhiExampleTheme("dune", {
       light: drawDune({ base: "#FBF6EF", sand: ["#EBD9C3", "#E2C2A4", "#D9A98A"], line: "#A8562D" }),
       dark: drawDune({ base: "#17110C", sand: ["#2A1E14", "#3A281A", "#55341F"], line: "#E0A070" }),
     },
-    frame: { effect: "glass", opacity: 0.66 },
+    frame: { filter: "glass", opacity: 0.66 },
   },
   fonts: { body: "Mulish", display: "Marcellus", serif: "Marcellus" },
 });

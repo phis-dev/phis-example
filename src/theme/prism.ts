@@ -44,7 +44,7 @@ export const PHI_EXAMPLE_PRISM_THEME = definePhiExampleTheme("prism", {
       light: drawPrism({ base: "#FBFAFF", fields: ["#DCD6FF", "#FFE1D1", "#D3F1E8"], ring: "#3B3486" }),
       dark: drawPrism({ base: "#0B0A1A", fields: ["#2A2470", "#5A2B3A", "#123C3A"], ring: "#C9C4FF" }),
     },
-    frame: { effect: "glass", opacity: 0.66 },
+    frame: { filter: "glass", opacity: 0.66 },
   },
   fonts: { body: "DM Sans", display: "DM Serif Display", serif: "DM Serif Text" },
 });

@@ -52,7 +52,7 @@ export const PHI_EXAMPLE_AURORA_THEME = definePhiExampleTheme("aurora", {
       light: drawAurora({ base: "#F7F6FD", ribbon: ["#BFEBD7", "#D6CCF5", "#C6E6F0"], opacity: 0.9, stars: null }),
       dark: drawAurora({ base: "#070B18", ribbon: ["#35B37D", "#6D4FD6", "#3EA6C4"], opacity: 0.7, stars: "#E3E6F7" }),
     },
-    frame: { effect: "glass", opacity: 0.66 },
+    frame: { filter: "glass", opacity: 0.66 },
   },
   fonts: { body: "Manrope", display: "Space Grotesk", mono: "Space Mono" },
 });

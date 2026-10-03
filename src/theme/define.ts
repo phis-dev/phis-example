@@ -49,7 +49,7 @@ export type PhiExampleThemeSpec = {
      * The Chrome: frosted (`glass`) or barely clouded (`haze`), tinted in the mode's page colour at this
      * opacity. Two thirds lets the picture through; nine tenths reads as a nearly solid bar.
      */
-    frame: { effect: "glass" | "haze"; opacity: number };
+    frame: { filter: "glass" | "haze"; opacity: number };
   };
   /**
    * Family names, as `fonts.ts` declares them. Body and display are the pair every Theme decides;
@@ -99,7 +99,7 @@ function layer(picture: string, wash: PhiExampleWash | undefined) {
   return {
     base: { kind: "image" as const, sourceKind: "url" as const, sourceUrl: picture, size: "cover", repeat: "no-repeat" },
     overlay: overlay(wash),
-    effect: null,
+    filter: null,
     motion: { mode: "fixed" as const },
   };
 }
@@ -108,7 +108,7 @@ function frame(bg: string, spec: PhiExampleThemeSpec["ground"]["frame"]) {
   return {
     base: { kind: "color" as const, color: tint(bg, spec.opacity) },
     overlay: null,
-    effect: spec.effect,
+    filter: spec.filter,
     motion: null,
   };
 }

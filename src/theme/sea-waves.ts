@@ -40,7 +40,7 @@ export const PHI_EXAMPLE_SEA_WAVES_THEME = definePhiExampleTheme("sea-waves", {
       light: drawSea({ base: "#F3FAFB", glow: "#FFFFFF", waves: ["#9FD6DC", "#5FB3BF", "#1F8A99"], line: "#0F5C68" }),
       dark: drawSea({ base: "#061418", glow: "#1C5D68", waves: ["#0E3A44", "#11515C", "#0F7C8C"], line: "#7FD2DC" }),
     },
-    frame: { effect: "glass", opacity: 0.66 },
+    frame: { filter: "glass", opacity: 0.66 },
   },
   fonts: { body: "Karla", display: "Raleway" },
 });
