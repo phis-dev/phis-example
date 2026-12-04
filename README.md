@@ -29,3 +29,8 @@ phis module add --site <key> --package @phis/example --spec workspace:*
 ```
 
 Then enable the Module for the Public Area in the Builder. Installing never enables.
+
+## License
+
+Apache-2.0. See [LICENSE](./LICENSE) and [NOTICE](./NOTICE). The fonts keep their own licenses, in
+[src/fonts/licenses](./src/fonts/licenses).
