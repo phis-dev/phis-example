@@ -41,7 +41,10 @@ function isShippedPicture(sourceUrl: string | undefined) {
  * same contract every first-party Module passes.
  */
 
-const projection = collectPhiSiteModuleServerAreaContributions([...phiModuleServerContributions]);
+const projection = collectPhiSiteModuleServerAreaContributions({
+  placements: [{ moduleId: PHI_EXAMPLE_RUNTIME_MODULE_ID as PhiRuntimeModuleId, eligibleAreas: ["public"] }],
+  contributions: [...phiModuleServerContributions],
+});
 assert.deepEqual(Object.keys(projection), ["public"], "the example Site package declares only Public");
 
 const entries = createPhiPublicRuntimeModuleCatalog(projection);
@@ -60,7 +63,7 @@ assert.notEqual(resolvePhiCmsRoutePreset(table, "/terms-and-conditions")?.descri
 assert.notEqual(resolvePhiCmsRoutePreset(table, "/contact")?.descriptor.ownerModuleId, PHI_EXAMPLE_RUNTIME_MODULE_ID);
 
 // Navigation: Home leads the header, before the terms Core exports; the other surfaces are untouched.
-const surfaces = resolvePhiCmsActiveNavigationSurfaces({ catalog, area: "public", activeModuleIds });
+const surfaces = resolvePhiCmsActiveNavigationSurfaces({ catalog, area: "public", activeModuleIds, routeTable: table });
 const labelsOf = (navKey: string) =>
   surfaces.find((surface) => surface.navKey === navKey)?.items.map((item) => item.label.defaultMessage) ?? [];
 assert.deepEqual(labelsOf("public:header").slice(0, 3), ["Home", "Terms & Conditions", "Contact"]);
