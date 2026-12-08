@@ -11,7 +11,7 @@ Read `phis-ui/THIRD_PARTY_MODULES.md` from the top -- above all "Before you star
 composed, not drawn" -- and `phis-ui/TABLES.md`, `phis-ui/FORMS.md` and `phis-ui/SIGNALS.md` before you
 build a Widget or a Page preset. In short:
 
-- A page in a staff Area (Admin, Accounting, Editor, Builder) and every list in the App Area is a preset
+- A page in a staff Area (Admin, Accounting, Internal, Editor, Builder) and every list in the App Area is a preset
   tree of Core Widgets: a `table` Widget on this package's data provider per list, create as a toolbar
   action and edit/delete as row actions answered by this package's Controller, forms as Form Widgets in a
   dialog. No Widget of this package draws tables, button rows or dialogs itself, and no `page-title`
